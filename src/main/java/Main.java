@@ -42,8 +42,13 @@ public class Main {
         for (Ciudad c : reg.listar()) {
             System.out.println(c);
         }*/
-        Ciudad ciudad1 = new Ciudad(null, "Bluefields", "Departamento de Atlantico Sur", 11.99, -83.77);
-        Estudiante estudiante = new Estudiante(null, "Hendrix", "hendrixag@uamv.edu.ni", "24013755",3, ciudad1);
-        regEST.guardar(estudiante);
+        Ciudad ciudad1 = reg.buscar(6);
+        if (ciudad1 != null) {
+            Estudiante estudiante = new Estudiante(null, "Hendrix", "hendrixag@uamv.edu.ni", "24013755", 3, ciudad1);
+            regEST.guardar(estudiante);
+            System.out.println("Estudiante guardado con exito");
+        } else {
+            System.out.println("La ciudad no existe");
+        }
     }
 }
